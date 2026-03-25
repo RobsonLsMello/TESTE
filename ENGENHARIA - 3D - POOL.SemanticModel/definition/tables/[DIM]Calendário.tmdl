@@ -1,0 +1,85 @@
+table [DIM]Calendário
+	lineageTag: 539a1998-4943-4e7b-9d5d-bbad80b15588
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33ee94b1-52fd-4813-83c0-02de6931c9d4
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 734932fa-9112-400c-a9ed-d22101ae66e6
+			defaultHierarchy: LocalDateTable_45cc8b88-4e15-4372-aff0-30b4dff1807c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mês
+		dataType: string
+		lineageTag: 64517e69-700b-426d-9103-d45adc2d57cd
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 384ea168-563b-46fd-ac45-44206665e3af
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		dataType: string
+		lineageTag: 20439f4d-7039-4839-bcc2-21c009511805
+		summarizeBy: none
+		sourceColumn: Dia da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c3b681b-af71-479c-8c52-0a54412ac115
+		summarizeBy: sum
+		sourceColumn: Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [DIM]Calendário = m
+		mode: import
+		queryGroup: DIMENSÃO
+		source = ```
+				let
+				    inicio = #date(2025,12,1),
+				    fim = #date(2028,12,1),
+				    dias = {Int64.From(inicio) .. Int64.From(fim)},
+				    #"Convertido para Tabela" = #table(1, {{dias}}),
+				    #"Column1 Expandido" = Table.ExpandListColumn(#"Convertido para Tabela", "Column1"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Column1 Expandido",{{"Column1", "Data"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data", type date}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "Mês", each Date.MonthName([Data])),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Ano", each Date.Year([Data])),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "Dia da Semana", each Date.DayOfWeekName([Data])),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Personalização Adicionada2", "Semana", each 
+				let
+				primeiraSexta = Int64.From(#date(2025, 11, 28)),
+				dia = Int64.From([Data]),
+				semana = Number.RoundDown(((dia - primeiraSexta) / 7) + 1)
+				in
+				semana
+				),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Semana", Int64.Type}, {"Ano", Int64.Type}, {"Mês", type text}})
+				in
+				    #"Tipo Alterado1"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

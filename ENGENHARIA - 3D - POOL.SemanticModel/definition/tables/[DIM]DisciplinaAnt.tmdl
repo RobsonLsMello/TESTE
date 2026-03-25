@@ -1,0 +1,24 @@
+table [DIM]DisciplinaAnt
+	lineageTag: c02dc911-11e8-4b35-9f5f-96ac627a389c
+
+	column Disciplina
+		dataType: string
+		lineageTag: 20a0be20-c7c8-4066-be8b-5695d05c2afe
+		summarizeBy: none
+		sourceColumn: Disciplina
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [DIM]DisciplinaAnt = m
+		mode: import
+		queryGroup: DIMENSÃO
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCilNKs1JPLz88OJ8pVidaCXXnMMrS4oykxPBPOfMsswciHhxSVFpSWkRUDwWAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Disciplina = _t])
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

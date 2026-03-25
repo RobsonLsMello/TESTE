@@ -1,0 +1,80 @@
+expression [FACT]3D_MODEL =
+		let
+		    Fonte = Speckle.GetByUrl("https://app.speckle.systems/projects/64c7cadf6b/models/8cefe861fb", null)
+		in
+		    Fonte
+	lineageTag: 73aee8ab-fc92-477b-9cbc-b273ba26dea1
+	queryGroup: FATO
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression [DIM]ACTVTYPE =
+		let
+		    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+		    db_p6_ACTVCODE = Fonte{[Schema="db_p6",Item="ACTVTYPE"]}[Data],
+		    #"Linhas Filtradas" = Table.SelectRows(db_p6_ACTVCODE, each ([actv_code_type] = "EPC08 - Fase" or [actv_code_type] = "EPC10 - FASE") and ([BASELINE] = "BL00")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"BASELINE", "OBRA", "actv_code_type", "actv_code_type_id"})
+		in
+		    #"Outras Colunas Removidas"
+	lineageTag: b67ad548-e061-490c-a8e3-f57f5e15a051
+	queryGroup: DIMENSÃO
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression [DIM]TASKACTV =
+		let
+		    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+		    db_p6_TASKACTV = Fonte{[Schema="db_p6",Item="TASKACTV"]}[Data],
+		    #"Consultas Mescladas" = Table.NestedJoin(db_p6_TASKACTV, {"actv_code_id", "OBRA"}, #"[DIM]ACTVCODE", {"actv_code_id", "OBRA"}, "[DIM]ACTVCODE", JoinKind.LeftOuter),
+		    #"[DIM]ACTVCODE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "[DIM]ACTVCODE", {"actv_code_name"}, {"Fase"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"[DIM]ACTVCODE Expandido", each ([Fase] <> null)),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"Fase", "OBRA", "task_id", "BASELINE"})
+		in
+		    #"Outras Colunas Removidas"
+	lineageTag: f22d001e-cd66-4d81-bb64-2fe1fa461b11
+	queryGroup: DIMENSÃO
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression [DIM]ACTVCODE =
+		let
+		    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+		    db_p6_ACTVCODE = Fonte{[Schema="db_p6",Item="ACTVCODE"]}[Data],
+		    #"Consultas Mescladas" = Table.NestedJoin(db_p6_ACTVCODE, {"actv_code_type_id", "OBRA"}, #"[DIM]ACTVTYPE", {"actv_code_type_id", "OBRA"}, "[DIM]ACTVTYPE", JoinKind.LeftOuter),
+		    #"[DIM]ACTVTYPE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "[DIM]ACTVTYPE", {"actv_code_type"}, {"actv_code_type"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"[DIM]ACTVTYPE Expandido", each ([BASELINE] = "BL00") and ([actv_code_type] <> null)),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"actv_code_name", "actv_code_id", "OBRA"}),
+		    #"Linhas Filtradas1" = Table.SelectRows(#"Outras Colunas Removidas", each ([actv_code_name] = "PROJETO EXECUTIVO"))
+		in
+		    #"Linhas Filtradas1"
+	lineageTag: 2f52b42d-5b7b-4fc0-b34c-1278c8bbfbc3
+	queryGroup: DIMENSÃO
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression [DIM]TASK =
+		let
+		    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+		    db_p6_TASK = Fonte{[Schema="db_p6",Item="TASK"]}[Data],
+		    #"Outras Colunas Removidas" = Table.SelectColumns(db_p6_TASK,{"task_id", "complete_pct_type", "task_type", "task_code", "task_name", "act_start_date", "act_end_date", "target_start_date", "target_end_date", "restart_date", "reend_date", "DATA_EXTRACAO", "SEMANA", "BASELINE", "OBRA"}),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Outras Colunas Removidas", {"task_id", "OBRA", "BASELINE"}, #"[DIM]TASKACTV", {"task_id", "OBRA","BASELINE"}, "[DIM]TASKACTV", JoinKind.LeftOuter),
+		    #"[DIM]TASKACTV Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "[DIM]TASKACTV", {"task_id"}, {"task_id.1"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"[DIM]TASKACTV Expandido", each ([task_id.1] <> null)),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"task_id.1"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: cef15c5f-a455-4c09-b329-57ade7807d7b
+	queryGroup: DIMENSÃO
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

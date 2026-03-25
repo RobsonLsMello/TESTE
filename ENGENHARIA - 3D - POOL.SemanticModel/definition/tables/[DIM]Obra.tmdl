@@ -1,0 +1,34 @@
+table [DIM]Obra
+	lineageTag: 377339a2-38ab-4714-b964-6d66ddbc7387
+
+	column Obra
+		dataType: string
+		lineageTag: 65702652-e763-4ba3-ace4-3bf5a793dd71
+		summarizeBy: none
+		sourceColumn: Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo
+		dataType: int64
+		formatString: 0
+		lineageTag: 06599604-432c-4fb6-88e1-5f3e3b972b38
+		summarizeBy: none
+		sourceColumn: Codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [DIM]Obra = m
+		mode: import
+		queryGroup: DIMENSÃO
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcg1w1jWwUNJRMlSK1YFwDQ2AXCME1xDINVaKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Obra = _t, Codigo = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Obra", type text}, {"Codigo", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

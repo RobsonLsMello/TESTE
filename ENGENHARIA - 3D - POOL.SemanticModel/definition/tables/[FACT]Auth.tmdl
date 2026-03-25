@@ -1,0 +1,47 @@
+table [FACT]Auth
+	lineageTag: eaeb8c1a-721e-497a-9143-c86a8cf4ed3a
+
+	column token
+		dataType: string
+		lineageTag: 4fec404a-964a-4165-826e-2cd18f0c280c
+		summarizeBy: none
+		sourceColumn: token
+
+		annotation SummarizationSetBy = Automatic
+
+	column enabled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f48571fc-42ff-4049-865b-645dbdd015da
+		summarizeBy: none
+		sourceColumn: enabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_geration
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9592b680-30f6-4c27-b01a-c610e1ab625b
+		summarizeBy: none
+		sourceColumn: date_geration
+
+		variation Variation
+			isDefault
+			relationship: 8f6834c1-7c73-411d-bc9a-bcb3b7587b3c
+			defaultHierarchy: LocalDateTable_249c06f1-8471-45c5-9b2c-d2647af4e3d3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [FACT]Auth = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = Value.NativeQuery(PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"), "with dataMaxima as (#(lf)  SELECT MAX(""date_geration"") data FROM db_autenticacao.tb_token#(lf))#(lf)#(lf)select * from db_autenticacao.tb_token#(lf)where ""date_geration"" = (select data from dataMaxima)", null, [EnableFolding=true])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

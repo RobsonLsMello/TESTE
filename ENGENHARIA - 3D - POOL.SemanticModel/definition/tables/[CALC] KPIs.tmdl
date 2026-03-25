@@ -1,0 +1,72 @@
+table '[CALC] KPIs'
+	lineageTag: 7e15b140-d923-413e-a77d-fc4adb10de4f
+
+	measure Zero = ```
+			0 
+			```
+		formatString: 0
+		lineageTag: 875c71d8-8a21-4625-aea5-ec3da9340730
+
+	measure 'TAG do Spool' = "-"
+		lineageTag: a5dcfd39-cc84-4ec7-b195-8281d981236d
+
+	measure 'Status Montagem' = "-"
+		lineageTag: e836a40d-dbaf-4e76-922a-38ed72eda047
+
+	measure Diâmetro = "-"
+		lineageTag: 80f219a8-0863-42e3-8b55-82dd0110f592
+
+	measure Material = "-"
+		lineageTag: 394f523c-74ba-4a65-9912-0b76cf795b71
+
+	measure 'Área / Unidade' = "-"
+		lineageTag: cdb19bb1-2144-4e76-8256-5d7d50468585
+
+	measure Inconsistencias = 0
+		formatString: 0
+		lineageTag: 4374a77b-9938-411e-899a-c309ce488b25
+
+	measure 'Avanço Físico Geral' = 0
+		formatString: 0%;-0%;0%
+		lineageTag: 9c015549-c311-4263-8642-1ac800211a41
+
+	measure 'Aprovado para Construção' = "0% Aprovado p/ Construção"
+		lineageTag: eafd3d81-c620-42f7-abe3-e911e9f843c4
+
+	measure 'Percent Emitido/Total' = DIVIDE([Qtd Emitidos],[Qtd Documentos], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 594bf509-644c-4975-88eb-af28cab92ced
+
+	measure WoW = ```
+			
+			(
+			    '[CALC] KPIs'[Percent Emitido/Total] - 
+			    CALCULATE(
+			        '[CALC] KPIs'[Percent Emitido/Total], 
+			        DATEADD('[DIM]Calendário'[Data], -7, DAY)
+			    )
+			)*100
+			```
+		formatString: 0
+		lineageTag: 0996e61e-a8f6-45e6-86d6-4b7c161b193f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Percent Emitido/Total - Analise de consistencia' = DIVIDE([Qtd Emitidos - Analise consistencia],[Qtd Documentos], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: c010637c-55de-478f-836b-9f3984ea4616
+
+	partition '[CALC] KPIs' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

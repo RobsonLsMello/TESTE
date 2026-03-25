@@ -1,0 +1,37 @@
+table [DIM]Disciplina
+	lineageTag: c2186089-18fd-4145-bfaf-a5c825512eec
+
+	column disciplina
+		dataType: string
+		lineageTag: 17fe0362-c24a-4086-bebf-f2e791294499
+		summarizeBy: none
+		sourceColumn: disciplina
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_disciplina
+		dataType: string
+		lineageTag: 5adba5f0-fc83-46d6-8ba5-dd1faf998514
+		summarizeBy: none
+		sourceColumn: grupo_disciplina
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [DIM]Disciplina = m
+		mode: import
+		queryGroup: DIMENSÃO
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dVFLcsMgDL2Kx+t0egYZaxw6IDsCsvH4MGkXmRygJ+JilcCpnTbZCL0P6MM8t8Cn5q2RmGzEmBjaQ7tHy2FujT0/ehpsEndANvjxpV+idaLWc+N7RoIB/RPpeAbzhPYY88VZo71hiJxKD8JCIdWIDsWILt8ir0aHJX2PkpnR72wrk0jkfM3fGF76adBnaUA6Atvy7gbUMSCDTllPZSwFuSNRGvVIUUt86Zr+Uer2aHRX4Hq0vJYQDug+WTX4fJEdE4QXMpr8SXXwB5mkThOwgWnd3x9CPZMDeUIi4Yd2p71WBBUWE49q4tFgCMVxT1U9JfmKHnoUYctVCagblChfRvmqLexAcXgdSmNBaWJbyhZ2h1SNqdP/S11yv2vdo2X5AQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [disciplina = _t, disciplina2 = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"disciplina", type text}, {"disciplina2", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"disciplina2", "grupo_disciplina"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas","MECANICA","MECÂNICA",Replacer.ReplaceText,{"grupo_disciplina"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","ESTRUTURA METALICA","ESTRUTURA METÁLICA",Replacer.ReplaceText,{"grupo_disciplina"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","ELETRICA/TELECOM","ELÉTRICA/TELECOM",Replacer.ReplaceText,{"grupo_disciplina"})
+				in
+				    #"Valor Substituído2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

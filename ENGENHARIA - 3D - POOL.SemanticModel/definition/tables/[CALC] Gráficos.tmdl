@@ -1,0 +1,143 @@
+table '[CALC] Gráficos'
+	lineageTag: 96f3f184-4689-4c19-badd-d5fa81fe5ff6
+
+	measure 'Liberado 100%' = 0
+		formatString: 0
+		lineageTag: ae7592e3-8fb0-4455-881b-e4e821d74460
+
+	measure 'Básico 30%' = 0
+		formatString: 0
+		lineageTag: 4ef1d57a-54b5-47c6-a17e-cc9f500d526b
+
+	measure 'Detalhamento 60%' = 0
+		formatString: 0
+		lineageTag: 65124407-3c8e-4072-94b3-9224c50b02a9
+
+	measure 'Verificação 90%' = 0
+		formatString: 0
+		lineageTag: b7d0c138-4e51-4d5f-9828-fb79e3bd74f6
+
+	measure 'Emitido Fora do prazo' = ```
+			
+			    CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]), 
+			        '[FACT]Documentos_detalhados'[bi_status] = "Emitido antecipado"
+			    )
+			```
+		formatString: 0
+		lineageTag: 60e7b02e-bba4-4f6f-ade2-49cc7aa1c729
+
+	measure 'Emitido No prazo' = ```
+			
+			    CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]), 
+			        '[FACT]Documentos_detalhados'[bi_status] = "Emitido no prazo"
+			    )
+			```
+		formatString: 0
+		lineageTag: 5d403831-8c66-486e-b1ce-0044335948a9
+
+	measure 'Emitido Atrasado' = ```
+			
+			    CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]), 
+			        '[FACT]Documentos_detalhados'[bi_status] = "Emitido atrasado"
+			    )
+			```
+		formatString: 0
+		lineageTag: 2ab4422a-7e66-4209-b13f-f42f859c72f1
+
+	measure 'Emitido nao planejado' = ```
+			
+			    CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]), 
+			        '[FACT]Documentos_detalhados'[bi_status] = "Emitido não planejado"
+			    )
+			```
+		formatString: 0
+		lineageTag: 9b30316a-1ff7-4b4d-95c1-7f67853617f1
+
+	measure 'total emissão' = [Emitido Atrasado]+[Emitido Fora do prazo]+[Emitido nao planejado]+[Emitido No prazo]
+		formatString: 0
+		lineageTag: 81120cc3-a3c7-43eb-9507-c185423042d1
+
+	measure 'Gambiarra grafico Emissão' = [total emissão]/20
+		lineageTag: 726ab96c-a1c6-47ad-ad97-639a9cf04e36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Doc Restantes' = [Qtd Documentos] - [Qtd Emitidos]
+		formatString: 0
+		lineageTag: 34a4a260-4c24-4517-87dc-f2d17ed0887c
+
+	measure 'Nao Planejados' = ```
+			
+			    VAR nPlanejado = CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]),
+			        ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ) - [Emitido nao planejado]
+			
+			    RETURN IF(nPlanejado = 0, 0, "⚠️" & FORMAT(nPlanejado, "#,##0")) 
+			```
+		formatString: #,0
+		lineageTag: 03d36c0f-81d6-41f9-b1b8-8a8a17f97c47
+
+	measure 'Qtd Documentos' = ```
+			
+			    COALESCE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]), 0 
+			    )
+			```
+		formatString: #,0
+		lineageTag: 6c712c1d-d0f8-4bf5-802b-981ff3de6afd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Qtd Planejados' = ```
+			
+			    COALESCE(
+			        CALCULATE(
+			            DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]),
+			            NOT ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), 0
+			    )
+			```
+		formatString: #,0
+		lineageTag: dc9ff7b4-fbd8-4cd6-a6aa-16d2337c623b
+
+	measure 'Qtd Emitidos' = ```
+			
+			    COALESCE(
+			        CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]),
+			        NOT ISBLANK('[FACT]Documentos_detalhados'[data_ultima_emissao])
+			        ), 0
+			    )
+			```
+		formatString: #,0
+		lineageTag: 75da62f1-4a55-4e31-b982-268696723e4c
+
+	measure 'Qtd Emitidos - Analise consistencia' = ```
+			
+			    COALESCE(
+			        CALCULATE(
+			        DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]),
+			        NOT ISBLANK('[FACT]Documentos_detalhados'[data_importacao])
+			        ), 0
+			    )
+			```
+		formatString: 0
+		lineageTag: 77d67107-e0f9-4889-9c27-8a322b4b2935
+
+	partition '[CALC] Gráficos' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

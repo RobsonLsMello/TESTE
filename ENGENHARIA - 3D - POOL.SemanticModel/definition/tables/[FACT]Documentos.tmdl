@@ -1,0 +1,58 @@
+table [FACT]Documentos
+	lineageTag: 6d34f800-5af4-4ded-98dc-7cda58637d7d
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a2e8607-21e2-4c91-8a86-3c88de498210
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column possibilidadeMarkup
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 693b48da-8b1b-45a0-8c8d-ed4d8f0171b1
+		summarizeBy: none
+		sourceColumn: possibilidadeMarkup
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_extracao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d463122e-87fd-4d74-91dc-c7465b113847
+		summarizeBy: none
+		sourceColumn: data_extracao
+
+		variation Variation
+			isDefault
+			relationship: 6015b4f2-d4ec-4d03-8283-7552441cf7c0
+			defaultHierarchy: LocalDateTable_bc7ddbfd-0280-4cdc-8bd0-3442641638f2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_codigo_obra
+		dataType: string
+		lineageTag: bdea7d4b-2764-478b-94ee-9eda3c60bd7f
+		summarizeBy: none
+		sourceColumn: id_codigo_obra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [FACT]Documentos = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+				    db_engenharia_td_documentos = Fonte{[Schema="db_engenharia",Item="td_documentos"]}[Data],
+				    #"Colunas Mescladas" = Table.CombineColumns(Table.TransformColumnTypes(db_engenharia_td_documentos, {{"obra", type text}}, "pt-BR"),{"codigo", "obra"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"id_codigo_obra")
+				in
+				    #"Colunas Mescladas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

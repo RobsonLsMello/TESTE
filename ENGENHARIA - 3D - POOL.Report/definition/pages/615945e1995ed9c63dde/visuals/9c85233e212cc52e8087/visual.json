@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "9c85233e212cc52e8087",
+  "position": {
+    "x": 0,
+    "y": 0.5,
+    "z": 2000,
+    "height": 613.00813008130081,
+    "width": 860.16260162601623,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "specklePowerBiVisual",
+    "query": {
+      "queryState": {
+        "rootObjectId": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "[FACT]3D_MODEL"
+                        }
+                      },
+                      "Property": "Model Info"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min([FACT]3D_MODEL.Model Info)",
+              "nativeQueryRef": "Primeiro Model Info"
+            }
+          ]
+        },
+        "objectIds": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]3D_MODEL"
+                    }
+                  },
+                  "Property": "Object IDs"
+                }
+              },
+              "queryRef": "[FACT]3D_MODEL.Object IDs",
+              "nativeQueryRef": "Object IDs"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "storedData": [
+        {
+          "properties": {
+            "receiveInfo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"userEmail\":\"robson.mello@cmmj.com.br\",\"serverUrl\":\"https://app.speckle.systems\",\"sourceApplication\":\"navisworks\",\"workspaceId\":\"a1d6514017\",\"workspaceName\":\"CMMJ\",\"version\":\"3.5.2\",\"canHideBranding\":false,\"token\":\"edece28dd6636f55c470feb5415d0e525768f8068f\",\"projectId\":\"64c7cadf6b\"}'"
+                }
+              }
+            },
+            "speckleObjects": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "viewMode": [
+        {
+          "properties": {
+            "navbarHidden": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLoading": [
+        {
+          "properties": {
+            "internalizeData": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "color": []
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "88a0494a0e6063351377",
+  "isHidden": true
+}

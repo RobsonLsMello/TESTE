@@ -1,0 +1,153 @@
+table [FACT]NONLABOR_BUDGETED
+	lineageTag: 9224f817-38f1-4cea-8a1b-5cf2aabd094c
+
+	column task_id
+		dataType: string
+		lineageTag: 2f7ae08a-64b9-4c3e-badf-294f36cd4782
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column taskrsrc_id
+		dataType: string
+		lineageTag: 464d725d-1ccc-4eef-9582-68f62f656a3c
+		summarizeBy: none
+		sourceColumn: taskrsrc_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 73bff15b-3010-4273-b2a8-8dda87280797
+		summarizeBy: none
+		sourceColumn: target_start_date
+
+		variation Variation
+			isDefault
+			relationship: e1610c58-aaaa-467f-89fb-79ab08e9b6ae
+			defaultHierarchy: LocalDateTable_83f00888-0365-4252-bcd7-4f09c08ab7c4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 969db29f-f12c-48d3-a590-e2cba7aef582
+		summarizeBy: none
+		sourceColumn: target_end_date
+
+		variation Variation
+			isDefault
+			relationship: 4aa190d1-131c-4f05-88bd-a6347c739b83
+			defaultHierarchy: LocalDateTable_0537b2d0-4933-466a-9101-04edafac55c2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_qty
+		dataType: double
+		lineageTag: cf7dafc3-f6bc-40ad-982e-9603da448807
+		summarizeBy: sum
+		sourceColumn: target_qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days
+		dataType: int64
+		formatString: 0
+		lineageTag: 271abb6b-82fa-4e27-858d-bacad253fb62
+		summarizeBy: sum
+		sourceColumn: days
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: f7c855ef-397f-4d4d-ba62-8cca96069470
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1b2b924d-6c76-42cf-9799-b9f09f0d15ec
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 47f25b20-4ab0-4eba-81a2-6397078e65ab
+			defaultHierarchy: LocalDateTable_9f15d4e2-ffcc-4588-9267-8cc0f4963952.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBRA
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d015aa4-e42a-4501-b3ba-08091c5d1181
+		summarizeBy: sum
+		sourceColumn: OBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EXTRACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd57e0f9-6690-4ef9-ab3f-7b4201c4c4e1
+		summarizeBy: none
+		sourceColumn: DATA_EXTRACAO
+
+		variation Variation
+			isDefault
+			relationship: 46a477e0-74b6-49eb-8fef-74152a483a65
+			defaultHierarchy: LocalDateTable_2954bc2b-125a-4be0-8b59-a329c82f5ced.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMANA
+		dataType: double
+		lineageTag: 97d579d9-7578-4f73-8d83-2e1b8b0bfb64
+		summarizeBy: sum
+		sourceColumn: SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BASELINE
+		dataType: string
+		lineageTag: 470d211f-bfa7-46e6-bf78-3e83e0e2644b
+		summarizeBy: none
+		sourceColumn: BASELINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_code
+		dataType: string
+		lineageTag: 1ecee210-ee42-418b-a6e2-126574ad77a2
+		summarizeBy: none
+		sourceColumn: task_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [FACT]NONLABOR_BUDGETED = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+				    db_p6_NONLABOR_BUDGETED = Fonte{[Schema="db_p6",Item="NONLABOR_BUDGETED"]}[Data]
+				in
+				    db_p6_NONLABOR_BUDGETED
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

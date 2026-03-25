@@ -1,0 +1,1094 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c4fa147300c5c90d8a74",
+  "position": {
+    "x": 4.781129890727926,
+    "y": 83.164912280701742,
+    "z": 1000,
+    "height": 436.54736842105262,
+    "width": 1190.7433809148497,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[CALC] Outros"
+                    }
+                  },
+                  "Property": "download_icon"
+                }
+              },
+              "queryRef": "[CALC] Outros.download_icon",
+              "nativeQueryRef": " ",
+              "displayName": " "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "codigo"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.codigo",
+              "nativeQueryRef": "Código",
+              "displayName": "Código"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "titulo"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.titulo",
+              "nativeQueryRef": "Título",
+              "displayName": "Título"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "revisao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.revisao",
+              "nativeQueryRef": "Revisao",
+              "displayName": "Revisao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "disciplina"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.disciplina",
+              "nativeQueryRef": "Disciplina",
+              "displayName": "Disciplina"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "extensao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.extensao",
+              "nativeQueryRef": "Extensão",
+              "displayName": "Extensão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "documento_status"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.documento_status",
+              "nativeQueryRef": "Status documento",
+              "displayName": "Status documento"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "[FACT]Documentos_detalhados"
+                        }
+                      },
+                      "Property": "versao"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum([FACT]Documentos_detalhados.versao)",
+              "nativeQueryRef": "Versão",
+              "displayName": "Versão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "data_planejada"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.data_planejada",
+              "nativeQueryRef": "Data planejada",
+              "displayName": "Data planejada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "at9_activity_id"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.at9_activity_id",
+              "nativeQueryRef": "Activity id",
+              "displayName": "Activity id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "data_importacao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.data_importacao",
+              "nativeQueryRef": "Data importação",
+              "displayName": "Data importação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "responsavel_atividade"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.responsavel_atividade",
+              "nativeQueryRef": "Responsável pela atividade",
+              "displayName": "Responsável pela atividade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "status_emissao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.status_emissao",
+              "nativeQueryRef": "Status emissão",
+              "displayName": "Status emissão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "avanco_fisico"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.avanco_fisico",
+              "nativeQueryRef": "Avanço físico",
+              "displayName": "Avanço físico"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "formato_documento"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.formato_documento",
+              "nativeQueryRef": "Formato documento",
+              "displayName": "Formato documento"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "[FACT]Documentos_detalhados"
+                        }
+                      },
+                      "Property": "A1_equivalente"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum([FACT]Documentos_detalhados.A1_equivalente)",
+              "nativeQueryRef": "A1 equivalente",
+              "displayName": "A1 equivalente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "diretorio"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.diretorio",
+              "nativeQueryRef": "Diretório",
+              "displayName": "Diretório"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "folhas"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.folhas",
+              "nativeQueryRef": "Folhas",
+              "displayName": "Folhas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "data_ultima_emissao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.data_ultima_emissao",
+              "nativeQueryRef": "Data última emissão",
+              "displayName": "Data última emissão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "revisao_ultima_emissao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.revisao_ultima_emissao",
+              "nativeQueryRef": "Revisão última emissão",
+              "displayName": "Revisão última emissão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "GRD_ultima_emissao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.GRD_ultima_emissao",
+              "nativeQueryRef": "GRD última emissão",
+              "displayName": "GRD última emissão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "finalidade_ultima_emissao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.finalidade_ultima_emissao",
+              "nativeQueryRef": "finalidade última emissão",
+              "displayName": "finalidade última emissão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "data_extracao"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.data_extracao",
+              "nativeQueryRef": "Data extração",
+              "displayName": "Data extração"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[CALC] Outros"
+                    }
+                  },
+                  "Property": "Icone Status"
+                }
+              },
+              "queryRef": "[CALC] Outros.Icone Status",
+              "nativeQueryRef": " 1",
+              "displayName": " "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[FACT]Documentos_detalhados"
+                    }
+                  },
+                  "Property": "bi_status"
+                }
+              },
+              "queryRef": "[FACT]Documentos_detalhados.bi_status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "imageHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "webURL": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "[CALC] Outros"
+                    }
+                  },
+                  "Property": "download_url"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "[CALC] Outros.download_icon"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "248.72669059500294D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.codigo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "775.0328791743289D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.titulo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "89.33331974912645D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.revisao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "143.66666756996477D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.disciplina"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "105.66664925424428D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.extensao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "172.66666723781915D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.documento_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92.9959178468905D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum([FACT]Documentos_detalhados.versao)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144.4444235039649D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_planejada"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_importacao.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69.33336145253892D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_importacao.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60.666634752897664D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_importacao.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "264.93167407712104D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.responsavel_atividade"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "166.02830968615342D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.status_emissao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.0000066023621D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.avanco_fisico"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "189.33333387673753D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.formato_documento"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151.6667229926469D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum([FACT]Documentos_detalhados.A1_equivalente)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "697.9931945667139D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.diretorio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.6667125710353D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.folhas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "265.0795137921637D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_ultima_emissao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "216.6666575840561D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.revisao_ultima_emissao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "188.6666676925584D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.GRD_ultima_emissao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "232.48124920013788D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.finalidade_ultima_emissao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_extracao.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_extracao.Variation.Hierarquia de datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "63D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_extracao.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "34D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_extracao.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "262.5017503724104D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_importacao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "171.6971717494827D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.data_extracao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "179.74401531514545D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.bi_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66.60345816626096D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[CALC] Outros.download_icon"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "32.96404829880439D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[CALC] Outros.Icone Status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "117D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.at9_activity_id"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[FACT]Documentos_detalhados.codigo"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum([FACT]Documentos_detalhados.versao)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum([FACT]Documentos_detalhados.A1_equivalente)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "[CALC] Outros.download_icon"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minimal'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "5ba767e80d14a60a8780"
+}

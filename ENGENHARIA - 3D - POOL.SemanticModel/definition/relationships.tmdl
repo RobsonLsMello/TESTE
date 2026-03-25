@@ -1,0 +1,119 @@
+relationship 734932fa-9112-400c-a9ed-d22101ae66e6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [DIM]Calendário.Data
+	toColumn: LocalDateTable_45cc8b88-4e15-4372-aff0-30b4dff1807c.Date
+
+relationship d6845298-8f0b-4f39-9851-8ecabbf4aaa9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]Documentos_detalhados.data_extracao
+	toColumn: LocalDateTable_b9cb126a-4d85-48aa-aa77-989623d161e1.Date
+
+relationship 2e104b1b-a2df-b27d-a097-839001ded603
+	fromColumn: [FACT]Documentos_detalhados.obra
+	toColumn: [DIM]Obra.Codigo
+
+relationship 6f42966a-caaa-91fb-2498-aa8f44f6fdae
+	fromColumn: [FACT]Documentos_detalhados.data_planejada
+	toColumn: [DIM]Calendário.Data
+
+relationship d5f38783-76e8-bc8c-560c-fb4694a5eae5
+	isActive: false
+	fromColumn: [FACT]Documentos_detalhados.data_ultima_emissao
+	toColumn: [DIM]Calendário.Data
+
+relationship AutoDetected_3e92516e-7f8f-4ea8-bbad-6c806cfa5950
+	crossFilteringBehavior: bothDirections
+	fromColumn: [FACT]Documentos_detalhados.disciplina
+	toColumn: [DIM]Disciplina.disciplina
+
+relationship a2f654d7-7276-4181-9075-689a9de4e1d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_ACTUAL.act_start_date
+	toColumn: LocalDateTable_7ad1bdcc-68bf-423d-9ba9-6233d613386c.Date
+
+relationship 0348bbb2-1a53-488b-9cd2-ea50b11fb05b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_ACTUAL.act_end_date
+	toColumn: LocalDateTable_ae416e90-54e5-4f42-9949-9614d49e8b8f.Date
+
+relationship fde35e88-a712-4194-8c3d-a6f5f9d5edcc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_ACTUAL.DATA_EXTRACAO
+	toColumn: LocalDateTable_fefb47c3-d585-47e5-beab-a359d403e481.Date
+
+relationship 8c4e3917-172d-47e8-8132-a90ad12c2a9a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_BUDGETED.target_start_date
+	toColumn: LocalDateTable_00a4c6dd-9320-406c-a88b-04ff730dca37.Date
+
+relationship 56c54e19-1798-4024-bed9-38bcd9c65496
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_BUDGETED.target_end_date
+	toColumn: LocalDateTable_ac7937ad-31e2-400d-afc4-05b20f2d0b04.Date
+
+relationship 6468276f-1ad8-440a-aecb-b75a81734a32
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_BUDGETED.date
+	toColumn: LocalDateTable_c0681c0c-b24f-4f32-89bd-4d8949f1c36c.Date
+
+relationship 17fa3f96-5aca-418b-bc30-7bcf42f7491e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]MATERIAL_BUDGETED.DATA_EXTRACAO
+	toColumn: LocalDateTable_7958a451-8dcb-4941-a570-0b21d63ca16d.Date
+
+relationship e1610c58-aaaa-467f-89fb-79ab08e9b6ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_BUDGETED.target_start_date
+	toColumn: LocalDateTable_83f00888-0365-4252-bcd7-4f09c08ab7c4.Date
+
+relationship 4aa190d1-131c-4f05-88bd-a6347c739b83
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_BUDGETED.target_end_date
+	toColumn: LocalDateTable_0537b2d0-4933-466a-9101-04edafac55c2.Date
+
+relationship 47f25b20-4ab0-4eba-81a2-6397078e65ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_BUDGETED.date
+	toColumn: LocalDateTable_9f15d4e2-ffcc-4588-9267-8cc0f4963952.Date
+
+relationship 46a477e0-74b6-49eb-8fef-74152a483a65
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_BUDGETED.DATA_EXTRACAO
+	toColumn: LocalDateTable_2954bc2b-125a-4be0-8b59-a329c82f5ced.Date
+
+relationship e1293097-8943-4782-9437-e496adf80d2d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_ACTUAL.act_start_date
+	toColumn: LocalDateTable_9447798c-cc58-4920-86bf-d420dcaf6612.Date
+
+relationship 7625a741-199c-40eb-b33a-edef99b3571c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_ACTUAL.act_end_date
+	toColumn: LocalDateTable_d1f65893-3643-42be-b964-644fe40a590c.Date
+
+relationship 4f695f6e-d92e-4ea1-9e32-9e088f59bad4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]NONLABOR_ACTUAL.DATA_EXTRACAO
+	toColumn: LocalDateTable_0cdb149d-d0c1-4af5-8e5f-795d9731a5b2.Date
+
+relationship 6015b4f2-d4ec-4d03-8283-7552441cf7c0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]Documentos.data_extracao
+	toColumn: LocalDateTable_bc7ddbfd-0280-4cdc-8bd0-3442641638f2.Date
+
+relationship AutoDetected_d39d3c08-e0d9-4a71-a194-59bb3cf46768
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: [FACT]Documentos_detalhados.id_codigo_obra
+	toColumn: [FACT]Documentos.id_codigo_obra
+
+relationship 8f6834c1-7c73-411d-bc9a-bcb3b7587b3c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: [FACT]Auth.date_geration
+	toColumn: LocalDateTable_249c06f1-8471-45c5-9b2c-d2647af4e3d3.Date
+
+relationship e23b96ad-466f-66fd-ab40-8cffdee74ff2
+	isActive: false
+	fromColumn: [FACT]Documentos_detalhados.data_importacao
+	toColumn: [DIM]Calendário.Data
+

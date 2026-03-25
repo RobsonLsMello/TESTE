@@ -1,0 +1,216 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3598.1433605020247,
+        "y": 2187.8449165869451
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 4323.6484293437625,
+            "y": 2137.5152486602174
+          },
+          "nodeIndex": "[CALC] KPIs",
+          "nodeLineageTag": "7e15b140-d923-413e-a77d-fc4adb10de4f",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 3107.9458057656466,
+            "y": 2082.8712697682067
+          },
+          "nodeIndex": "[DIM]Obra",
+          "nodeLineageTag": "377339a2-38ab-4714-b964-6d66ddbc7387",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2764.3870352087761,
+            "y": 2084.374485004927
+          },
+          "nodeIndex": "[DIM]Calendário",
+          "nodeLineageTag": "539a1998-4943-4e7b-9d5d-bbad80b15588",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 4323.6484293437634,
+            "y": 2503.5691089134934
+          },
+          "nodeIndex": "[CALC] Gráficos",
+          "nodeLineageTag": "96f3f184-4689-4c19-badd-d5fa81fe5ff6",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 4323.6484293437634,
+            "y": 2339.3229124712243
+          },
+          "nodeIndex": "[CALC] Curvas",
+          "nodeLineageTag": "f24e0cc4-e092-4e55-aa7d-53eafd2195c7",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 3087.7870528267817,
+            "y": 2451.640207383477
+          },
+          "nodeIndex": "[FACT]Documentos_detalhados",
+          "nodeLineageTag": "4bbec16d-39b0-4705-9222-8835a56c2e39",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 4324.5238279197156,
+            "y": 2677.0408313870439
+          },
+          "nodeIndex": "[CALC] Outros",
+          "nodeLineageTag": "cbde2cef-b391-47c7-bb08-fc37ac123207",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 3714.5620733668147,
+            "y": 2079.3134037838618
+          },
+          "nodeIndex": "[DIM]DisciplinaAnt",
+          "nodeLineageTag": "c02dc911-11e8-4b35-9f5f-96ac627a389c",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 3390.2246840980492,
+            "y": 2079.8871547994795
+          },
+          "nodeIndex": "[DIM]Disciplina",
+          "nodeLineageTag": "c2186089-18fd-4145-bfaf-a5c825512eec",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1730.9611353005912,
+            "y": 2582.8775066417129
+          },
+          "nodeIndex": "[FACT]MATERIAL_ACTUAL",
+          "nodeLineageTag": "d88b346c-beaa-4a2b-8611-35d7ac784125",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2081.1669868892486,
+            "y": 2580.2581769874423
+          },
+          "nodeIndex": "[FACT]MATERIAL_BUDGETED",
+          "nodeLineageTag": "77310c25-6ca2-4e5f-80be-c0efe8975e0e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 929.6433832934091,
+            "y": 2590.9338695942351
+          },
+          "nodeIndex": "[FACT]NONLABOR_ACTUAL",
+          "nodeLineageTag": "e3ebe7bd-bf1c-4beb-b97f-2f5e119e56ce",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1272.661535735172,
+            "y": 2589.7040073890548
+          },
+          "nodeIndex": "[FACT]NONLABOR_BUDGETED",
+          "nodeLineageTag": "9224f817-38f1-4cea-8a1b-5cf2aabd094c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 3082.922919431443,
+            "y": 3037.5541722905991
+          },
+          "nodeIndex": "[FACT]Documentos",
+          "nodeLineageTag": "6d34f800-5af4-4ded-98dc-7cda58637d7d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 3678.8804446263066,
+            "y": 1184.2248521813226
+          },
+          "nodeIndex": "[FACT]Auth",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 69.06339606361,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

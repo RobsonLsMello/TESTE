@@ -1,0 +1,254 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6bad7a8a50305e0edaac",
+  "displayName": "Resumo Gerencial - AC",
+  "displayOption": "FitToWidth",
+  "height": 1680,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ea8bf3309e0c42203c1e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "[FACT]Documentos_detalhados"
+              }
+            },
+            "Property": "diretorio"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "[",
+              "Entity": "[FACT]Documentos_detalhados",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Contains": {
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "["
+                        }
+                      },
+                      "Property": "diretorio"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "'05.2.1'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "35d671e8064a2c70c12c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "[DIM]Obra"
+              }
+            },
+            "Property": "Obra"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F9FAFB'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F9FAFB'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "c860599635748b548472",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "b2ea2cd7237d50db073a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "13f3de315d8c5eb266e6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "13474975b2ded5e2ae30",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "31e3f26dc3b7b3cd209b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "0bd40dfa40b03c746843",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "0b2820b50aec287936da",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "8202fd9907d0026b609a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "2df53fd1bbce601e95aa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "7ebdf47d34652b2e0066",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "2677af6ce460b2bc3e53",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "4486207a4455a2ba4e8b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "c33a6859660005b23854",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "4e8c57ca03c4c5b77e26",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "7ebdf47d34652b2e0066",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "2df53fd1bbce601e95aa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "8202fd9907d0026b609a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "13474975b2ded5e2ae30",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "31e3f26dc3b7b3cd209b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "0bd40dfa40b03c746843",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "c33a6859660005b23854",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "0b2820b50aec287936da",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "4486207a4455a2ba4e8b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "13f3de315d8c5eb266e6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "b2ea2cd7237d50db073a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "2677af6ce460b2bc3e53",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e8c57ca03c4c5b77e26",
+      "target": "518a121dcb959ea7cb5c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c860599635748b548472",
+      "target": "518a121dcb959ea7cb5c",
+      "type": "NoFilter"
+    }
+  ]
+}

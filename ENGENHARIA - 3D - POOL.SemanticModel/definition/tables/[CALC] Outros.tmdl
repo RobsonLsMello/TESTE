@@ -1,0 +1,96 @@
+table '[CALC] Outros'
+	lineageTag: cbde2cef-b391-47c7-bb08-fc37ac123207
+
+	measure 'ultima att' = "Última atualização: " & MIN('[FACT]Documentos_detalhados'[data_extracao])
+		lineageTag: 7d765f48-4652-4bbb-bfab-22e3ff5b6edb
+
+	measure Atrasados = ```
+			
+			    VAR qtdAtrasado = 
+			        CALCULATE(
+			            DISTINCTCOUNT('[FACT]Documentos_detalhados'[id_codigo_obra]),
+			            '[FACT]Documentos_detalhados'[bi_status] = "Não emitido e atrasado"
+			        )
+			
+			    RETURN IF(qtdAtrasado = 0, 0, "⚠️" & FORMAT(qtdAtrasado, "#,##0"))
+			    
+			```
+		formatString: #,0
+		lineageTag: aa15bb5f-9ab1-4043-ac5f-d061bda677ef
+
+	measure 'Diff TT Emitido' = [Qtd Documentos] - [Qtd Emitidos]
+		formatString: 0
+		lineageTag: 3a1645bd-ad69-423e-a313-45e52427c598
+
+	measure 'Icone Status' = ```
+			
+			SWITCH( SELECTEDVALUE('[FACT]Documentos_detalhados'[bi_status]),
+			        "Não emitido", "➖",
+			        "Não planejado", "➖",
+			        "Emitido no prazo", "✅",
+			        "Não emitido e atrasado","❌",
+			        "Emitido Atrasado","❌",
+			        "Emitido não planejado","⚠️",
+			        "Emitido antecipado","⚠️",
+			        BLANK()//"🔴" 
+			    )
+			```
+		lineageTag: a1b03a89-a37e-4e14-bea9-0dcff8831e35
+
+	measure download_url =
+			
+			VAR IDSelected = SELECTEDVALUE('[FACT]Documentos'[id])
+			VAR CodeSelected = SELECTEDVALUE('[FACT]Documentos_detalhados'[codigo])
+			VAR RevSelected = SELECTEDVALUE('[FACT]Documentos_detalhados'[revisao])
+			VAR Title = CodeSelected & "=" & RevSelected
+			VAR ExtensionSelected = SELECTEDVALUE('[FACT]Documentos_detalhados'[extensao])
+			VAR BaseURL = "https://oqiduyktgwycmhmoslfe.supabase.co/functions/v1/download-eclic-pdf"
+			VAR token = SELECTEDVALUE('[FACT]Auth'[token])
+			
+			RETURN
+			IF(
+			    AND(NOT ISBLANK(IDSelected), ExtensionSelected = ".PDF"),
+			    BaseURL & "?&id=" & IDSelected & "&title=" & Title & "&token=" & token,
+			    BLANK()
+			)
+		lineageTag: 3c4cb6c4-b5ea-4285-96a6-8e381a76a3be
+		dataCategory: WebUrl
+
+	measure download_icon =
+			
+			VAR IDSelected = SELECTEDVALUE('[FACT]Documentos'[id])
+			VAR ExtensionSelected = SELECTEDVALUE('[FACT]Documentos_detalhados'[extensao])
+			
+			RETURN
+			IF(
+			    AND(NOT ISBLANK(IDSelected), ExtensionSelected = ".PDF"),
+			    "data:image/svg+xml;utf8,
+			        <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#fc6054' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-file-down-icon lucide-file-down'>
+			            <path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/>
+			            <path d='M14 2v5a1 1 0 0 0 1 1h5'/>
+			            <path d='M12 18v-6'/>
+			            <path d='m9 15 3 3 3-3'/>
+			        </svg>",
+			    BLANK()
+			)
+		lineageTag: 4cc159e7-d9a7-4e69-9c32-9637716cf011
+		dataCategory: ImageUrl
+
+	measure 'Diff TT Emitido - Analise de consistencia' = [Qtd Documentos] - [Qtd Emitidos - Analise consistencia]
+		formatString: 0
+		lineageTag: 2a6150b8-d512-49d7-857c-d66076fc7cdf
+
+	partition '[CALC] Outros' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,59 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup FATO
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup DIMENSÃO
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["[CALC] KPIs","[DIM]Calendário","[DIM]Obra","[DIM]Disciplina","[DIM]DisciplinaAnt","[DIM]TASK","[DIM]TASKACTV","[DIM]ACTVCODE","[FACT]Documentos","[FACT]Documentos_detalhados","[FACT]3D_MODEL","[FACT]MATERIAL_ACTUAL","[FACT]MATERIAL_BUDGETED","[FACT]NONLABOR_BUDGETED","[FACT]NONLABOR_ACTUAL","[FACT]Auth","[CALC] Gráficos","[CALC] Curvas","[CALC] Outros","[DIM]ACTVTYPE"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table '[CALC] KPIs'
+ref table [DIM]Calendário
+ref table [DIM]Obra
+ref table DateTableTemplate_b5741eec-6d8f-48ec-b9a0-2c5eaeab1c1d
+ref table LocalDateTable_45cc8b88-4e15-4372-aff0-30b4dff1807c
+ref table [DIM]DisciplinaAnt
+ref table '[CALC] Gráficos'
+ref table '[CALC] Curvas'
+ref table [FACT]Documentos_detalhados
+ref table LocalDateTable_b9cb126a-4d85-48aa-aa77-989623d161e1
+ref table '[CALC] Outros'
+ref table [DIM]Disciplina
+ref table [FACT]MATERIAL_ACTUAL
+ref table LocalDateTable_7ad1bdcc-68bf-423d-9ba9-6233d613386c
+ref table LocalDateTable_ae416e90-54e5-4f42-9949-9614d49e8b8f
+ref table LocalDateTable_fefb47c3-d585-47e5-beab-a359d403e481
+ref table [FACT]MATERIAL_BUDGETED
+ref table LocalDateTable_00a4c6dd-9320-406c-a88b-04ff730dca37
+ref table LocalDateTable_ac7937ad-31e2-400d-afc4-05b20f2d0b04
+ref table LocalDateTable_c0681c0c-b24f-4f32-89bd-4d8949f1c36c
+ref table LocalDateTable_7958a451-8dcb-4941-a570-0b21d63ca16d
+ref table [FACT]NONLABOR_BUDGETED
+ref table LocalDateTable_83f00888-0365-4252-bcd7-4f09c08ab7c4
+ref table LocalDateTable_0537b2d0-4933-466a-9101-04edafac55c2
+ref table LocalDateTable_9f15d4e2-ffcc-4588-9267-8cc0f4963952
+ref table LocalDateTable_2954bc2b-125a-4be0-8b59-a329c82f5ced
+ref table [FACT]NONLABOR_ACTUAL
+ref table LocalDateTable_9447798c-cc58-4920-86bf-d420dcaf6612
+ref table LocalDateTable_d1f65893-3643-42be-b964-644fe40a590c
+ref table LocalDateTable_0cdb149d-d0c1-4af5-8e5f-795d9731a5b2
+ref table [FACT]Documentos
+ref table LocalDateTable_bc7ddbfd-0280-4cdc-8bd0-3442641638f2
+ref table [FACT]Auth
+ref table LocalDateTable_249c06f1-8471-45c5-9b2c-d2647af4e3d3
+
+ref cultureInfo pt-BR
+

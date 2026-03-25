@@ -1,0 +1,121 @@
+table '[CALC] Curvas'
+	lineageTag: f24e0cc4-e092-4e55-aa7d-53eafd2195c7
+
+	measure 'Emissão de Documentos - Planejado' = ```
+			
+			    COALESCE(CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_planejada]),
+			        FILTER(
+			            ALLSELECTED('[DIM]Calendário'[Data]),
+			            ISONORAFTER(
+			                '[DIM]Calendário'[Data], MAX('[DIM]Calendário'[Data]), DESC
+			            )
+			        )
+			    ), 0)
+			```
+		formatString: 0
+		lineageTag: 447a17b3-9079-4b2a-b825-27167aa49758
+
+	measure 'Emissão de Documentos - Realizado' = ```
+			COALESCE(CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_ultima_emissao]),
+			        FILTER(
+			            ALLSELECTED('[DIM]Calendário'[Data]),
+			            ISONORAFTER(
+			                '[DIM]Calendário'[Data], MAX('[DIM]Calendário'[Data]), DESC
+			            )
+			        ),
+			        USERELATIONSHIP('[FACT]Documentos_detalhados'[data_ultima_emissao], '[DIM]Calendário'[Data])
+			    ), 
+			0)
+			```
+		formatString: 0
+		lineageTag: dda7d6f3-dca9-4c09-bbba-3c091bfd07f3
+
+	measure 'Rundown - Planejado' =
+			COALESCE(CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_planejada]),
+			        FILTER(
+			            ALLSELECTED('[DIM]Calendário'[Data]),
+			            ISONORAFTER(
+			                '[DIM]Calendário'[Data], MAX('[DIM]Calendário'[Data]),ASC
+			            )
+			        )
+			    ),
+			0)
+		formatString: 0
+		lineageTag: 86e2c6ca-de00-48c4-aaa3-0f9eeba0a313
+
+	measure 'Rundown - Realizado' = ```
+			
+			    VAR TT = CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_planejada]),
+			        REMOVEFILTERS('[DIM]Calendário')
+			    )
+			    VAR Acumulado = COALESCE(CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_ultima_emissao]),
+			        FILTER(
+			            ALLSELECTED('[DIM]Calendário'[Data]),
+			            ISONORAFTER(
+			                '[DIM]Calendário'[Data], MAX('[DIM]Calendário'[Data]), DESC
+			            )
+			        ),
+			        USERELATIONSHIP('[FACT]Documentos_detalhados'[data_ultima_emissao], '[DIM]Calendário'[Data])
+			        ), 
+			    0)
+			    
+			    RETURN TT - Acumulado
+			```
+		formatString: 0
+		lineageTag: 1b31a118-2c41-496d-a0b4-97e98eafdad9
+
+	measure 'Emissão de Documentos - Realizado - Analise de Consistencia' = ```
+			COALESCE(CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_importacao]),
+			        FILTER(
+			            ALLSELECTED('[DIM]Calendário'[Data]),
+			            ISONORAFTER(
+			                '[DIM]Calendário'[Data], MAX('[DIM]Calendário'[Data]), DESC
+			            )
+			        ),
+			        USERELATIONSHIP('[FACT]Documentos_detalhados'[data_importacao], '[DIM]Calendário'[Data])
+			    ), 
+			0)
+			```
+		lineageTag: f5591725-f780-4dcb-a76a-de0af5bd6fb9
+
+	measure 'Rundown - Realizado - Analise de Consistencia' = ```
+			
+			    VAR TT = CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_planejada]),
+			        REMOVEFILTERS('[DIM]Calendário')
+			    )
+			    VAR Acumulado = COALESCE(CALCULATE(
+			        COUNT('[FACT]Documentos_detalhados'[data_importacao]),
+			        FILTER(
+			            ALLSELECTED('[DIM]Calendário'[Data]),
+			            ISONORAFTER(
+			                '[DIM]Calendário'[Data], MAX('[DIM]Calendário'[Data]), DESC
+			            )
+			        ),
+			        USERELATIONSHIP('[FACT]Documentos_detalhados'[data_importacao], '[DIM]Calendário'[Data])
+			        ), 
+			    0)
+			    
+			    RETURN TT - Acumulado
+			```
+		formatString: 0
+		lineageTag: 7253784d-1f96-46f9-94e4-84821702802c
+
+	partition '[CALC] Curvas' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

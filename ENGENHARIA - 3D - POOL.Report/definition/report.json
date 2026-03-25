@@ -1,0 +1,176 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU11",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "CMMJ_Theme23420987843425922.json",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "googleMapsPbiVisual2982D2C8868A4D07BE77AE3D0F9F87C3",
+    "simpleImageEBC4593F96F1425FB3D84C5BF02B5075",
+    "ChicletSlicer1448559807354"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU11",
+          "path": "BaseThemes/CY25SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "info4755786092821932.svg",
+          "path": "info4755786092821932.svg",
+          "type": "Image"
+        },
+        {
+          "name": "box021112718861295066.svg",
+          "path": "box021112718861295066.svg",
+          "type": "Image"
+        },
+        {
+          "name": "grafico5474292395123619.svg",
+          "path": "grafico5474292395123619.svg",
+          "type": "Image"
+        },
+        {
+          "name": "comissionamento012005671060206113.svg",
+          "path": "comissionamento012005671060206113.svg",
+          "type": "Image"
+        },
+        {
+          "name": "funnel8434657146447349.svg",
+          "path": "funnel8434657146447349.svg",
+          "type": "Image"
+        },
+        {
+          "name": "hammer_w28412318650699275.svg",
+          "path": "hammer_w28412318650699275.svg",
+          "type": "Image"
+        },
+        {
+          "name": "truck7150373682333035.svg",
+          "path": "truck7150373682333035.svg",
+          "type": "Image"
+        },
+        {
+          "name": "clipboard0009443018963527505.svg",
+          "path": "clipboard0009443018963527505.svg",
+          "type": "Image"
+        },
+        {
+          "name": "hammer48641055907590125.svg",
+          "path": "hammer48641055907590125.svg",
+          "type": "Image"
+        },
+        {
+          "name": "truck_w28989641886230966.svg",
+          "path": "truck_w28989641886230966.svg",
+          "type": "Image"
+        },
+        {
+          "name": "clipboard_w3615814633037372.svg",
+          "path": "clipboard_w3615814633037372.svg",
+          "type": "Image"
+        },
+        {
+          "name": "book-open-check5156944998627203.svg",
+          "path": "book-open-check5156944998627203.svg",
+          "type": "Image"
+        },
+        {
+          "name": "book-open-check-w42070380655968975.svg",
+          "path": "book-open-check-w42070380655968975.svg",
+          "type": "Image"
+        },
+        {
+          "name": "CMMJ_Theme23420987843425922.json",
+          "path": "CMMJ_Theme23420987843425922.json",
+          "type": "CustomTheme"
+        }
+      ]
+    },
+    {
+      "name": "specklePowerBiVisual",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "specklePowerBiVisual.pbiviz.json",
+          "path": "specklePowerBiVisual.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultFilterActionIsDataFilter": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "useCrossReportDrillthrough": true,
+    "allowChangeFilterTypes": true,
+    "allowInlineExploration": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  }
+}

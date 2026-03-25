@@ -1,0 +1,441 @@
+table [FACT]Documentos_detalhados
+	lineageTag: 4bbec16d-39b0-4705-9222-8835a56c2e39
+
+	column codigo
+		dataType: string
+		lineageTag: 87c99abe-9232-4f70-8e78-ca281e525c4e
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: 24285db9-dca5-440f-b7e4-52ca46b7cdca
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column revisao
+		dataType: string
+		lineageTag: b1d15cd0-7e65-4377-b2b3-2a7e78715c93
+		summarizeBy: none
+		sourceColumn: revisao
+
+		annotation SummarizationSetBy = Automatic
+
+	column disciplina
+		dataType: string
+		lineageTag: 2b165643-a9e9-434e-ab0c-4e4c3c3136a9
+		summarizeBy: none
+		sourceColumn: disciplina
+
+		annotation SummarizationSetBy = Automatic
+
+	column extensao
+		dataType: string
+		lineageTag: 0f78689e-fca6-496a-9535-b0e87d9289f0
+		summarizeBy: none
+		sourceColumn: extensao
+
+		annotation SummarizationSetBy = Automatic
+
+	column documento_status
+		dataType: string
+		lineageTag: 2e0bfe4e-7eed-4713-bce9-18e6900ae4e2
+		summarizeBy: none
+		sourceColumn: documento_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_secundario
+		dataType: string
+		lineageTag: 800d7846-e584-4dde-8260-7fde673ea473
+		summarizeBy: none
+		sourceColumn: codigo_secundario
+
+		annotation SummarizationSetBy = Automatic
+
+	column versao
+		dataType: int64
+		formatString: 0
+		lineageTag: 1444ee9b-bb36-49a5-b1cc-45d1729cf681
+		summarizeBy: sum
+		sourceColumn: versao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_planejada
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 96d4f4c7-4767-4bc4-a19e-e6761d130039
+		summarizeBy: none
+		sourceColumn: data_planejada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_importacao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a9396947-816d-4166-bdd9-c7a262f12ef8
+		summarizeBy: none
+		sourceColumn: data_importacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column responsavel_atividade
+		dataType: string
+		lineageTag: f0ce81a1-6b8b-4a6b-88a2-4e0c3ae4de21
+		summarizeBy: none
+		sourceColumn: responsavel_atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_emissao
+		dataType: string
+		lineageTag: f0eed355-8676-43b5-9106-475a853f411a
+		summarizeBy: none
+		sourceColumn: status_emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column avanco_fisico
+		dataType: string
+		lineageTag: 02c5338f-921c-4da0-9119-180a9faadb6d
+		summarizeBy: none
+		sourceColumn: avanco_fisico
+
+		annotation SummarizationSetBy = Automatic
+
+	column formato_documento
+		dataType: string
+		lineageTag: 6ed0349f-6047-4c2e-95f5-3ee24f667b38
+		summarizeBy: none
+		sourceColumn: formato_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column A1_equivalente
+		dataType: double
+		lineageTag: 6e2e544f-7df3-47a5-a454-fe507764f38e
+		summarizeBy: sum
+		sourceColumn: A1_equivalente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diretorio
+		dataType: string
+		lineageTag: db9a8c36-ce9d-4e9c-86aa-da68d6839c55
+		summarizeBy: none
+		sourceColumn: diretorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column folhas
+		dataType: string
+		lineageTag: 6db8f5fe-1914-4c48-bd86-5771adc285b6
+		summarizeBy: none
+		sourceColumn: folhas
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ultima_emissao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 690cd656-145b-4a44-b414-1b60e72e1553
+		summarizeBy: none
+		sourceColumn: data_ultima_emissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revisao_ultima_emissao
+		dataType: string
+		lineageTag: 6f1e5705-607f-4d78-90b9-6f183ab03971
+		summarizeBy: none
+		sourceColumn: revisao_ultima_emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRD_ultima_emissao
+		dataType: string
+		lineageTag: b3e1aeba-06a0-43a0-b33d-4b30aa09f2f3
+		summarizeBy: none
+		sourceColumn: GRD_ultima_emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column finalidade_ultima_emissao
+		dataType: string
+		lineageTag: 0c562ddc-40d5-4d51-bb6e-7efc2c962c88
+		summarizeBy: none
+		sourceColumn: finalidade_ultima_emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column at1_status_atual
+		dataType: string
+		lineageTag: 912757b0-5725-4297-abe4-25b0fbe0a24f
+		summarizeBy: none
+		sourceColumn: at1_status_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column at2_fornecedor
+		dataType: string
+		lineageTag: 19c81c11-4f2d-4383-8552-18f78c9db692
+		summarizeBy: none
+		sourceColumn: at2_fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column at3_tag
+		dataType: string
+		lineageTag: 1c787153-e69a-443f-abf1-624a061e1891
+		summarizeBy: none
+		sourceColumn: at3_tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column at4_tipo_de_documento
+		dataType: string
+		lineageTag: 8adaac95-26cd-41b2-ac06-c1c89aa4b284
+		summarizeBy: none
+		sourceColumn: at4_tipo_de_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column at5_area
+		dataType: string
+		lineageTag: 20d3a624-76f8-4c9d-8ac3-e2fc63f279cf
+		summarizeBy: none
+		sourceColumn: at5_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column at6_instalacao
+		dataType: string
+		lineageTag: b12c1d59-400f-4efc-b86a-fe75bdc9f77f
+		summarizeBy: none
+		sourceColumn: at6_instalacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column at7_classes_de_servico
+		dataType: string
+		lineageTag: 3021b548-c66f-41d5-986f-f4451a0d5ebc
+		summarizeBy: none
+		sourceColumn: at7_classes_de_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column at8_idioma
+		dataType: string
+		lineageTag: 58f922d9-c773-414b-9ec3-a08e1f62a79b
+		summarizeBy: none
+		sourceColumn: at8_idioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column at9_activity_id
+		dataType: string
+		lineageTag: da7b6a7e-f90f-4715-940c-c8eac4200d57
+		summarizeBy: none
+		sourceColumn: at9_activity_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column at10
+		dataType: string
+		lineageTag: 0209996d-39c1-4bcb-8bb1-c496bb52e549
+		summarizeBy: none
+		sourceColumn: at10
+
+		annotation SummarizationSetBy = Automatic
+
+	column at11
+		dataType: string
+		lineageTag: 52d656c0-ccd9-461e-98cc-c4ff8119ddb9
+		summarizeBy: none
+		sourceColumn: at11
+
+		annotation SummarizationSetBy = Automatic
+
+	column at12
+		dataType: string
+		lineageTag: be675adf-c225-4958-9241-f43b1823346b
+		summarizeBy: none
+		sourceColumn: at12
+
+		annotation SummarizationSetBy = Automatic
+
+	column at13
+		dataType: string
+		lineageTag: 8f5e475d-3e89-4323-a48e-b2457e927051
+		summarizeBy: none
+		sourceColumn: at13
+
+		annotation SummarizationSetBy = Automatic
+
+	column at14
+		dataType: string
+		lineageTag: c91705e4-b771-4c48-8f10-28642a06bdca
+		summarizeBy: none
+		sourceColumn: at14
+
+		annotation SummarizationSetBy = Automatic
+
+	column at15
+		dataType: string
+		lineageTag: 525a1f72-3047-4391-a98c-f75ca5fc5782
+		summarizeBy: none
+		sourceColumn: at15
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_extracao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0ab81abd-d7b6-48dc-8ebd-9e6000876d03
+		summarizeBy: none
+		sourceColumn: data_extracao
+
+		variation Variation
+			isDefault
+			relationship: d6845298-8f0b-4f39-9851-8ecabbf4aaa9
+			defaultHierarchy: LocalDateTable_b9cb126a-4d85-48aa-aa77-989623d161e1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column obra
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eed5aa2-e79d-40fe-878f-9748e15443b1
+		summarizeBy: none
+		sourceColumn: obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_codigo_obra
+		dataType: string
+		lineageTag: 0d6247db-0cda-4263-9ef9-4332c4f9dee7
+		summarizeBy: none
+		sourceColumn: id_codigo_obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column bi_status = ```
+			
+			IF(CONTAINSSTRING('[FACT]Documentos_detalhados'[diretorio], "05.2.1"),
+			    SWITCH(true,
+			        AND(
+			            ISBLANK('[FACT]Documentos_detalhados'[data_importacao]),
+			            ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), "Não planejado",
+			
+			        AND( 
+			            AND(
+			                ISBLANK('[FACT]Documentos_detalhados'[data_importacao]),
+			                NOT ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			            ),
+			            '[FACT]Documentos_detalhados'[data_planejada] < TODAY()
+			        ), "Não emitido e atrasado",
+			
+			        AND(
+			            ISBLANK('[FACT]Documentos_detalhados'[data_importacao]),
+			            NOT ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), "Não emitido",
+			
+			        AND(
+			            NOT ISBLANK('[FACT]Documentos_detalhados'[data_importacao]),
+			            ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), "Emitido não planejado",    
+			
+			        '[FACT]Documentos_detalhados'[data_importacao] > '[FACT]Documentos_detalhados'[data_planejada], "Emitido Atrasado",
+			
+			        AND(
+			            '[FACT]Documentos_detalhados'[data_importacao] <= '[FACT]Documentos_detalhados'[data_planejada],
+			            DATEDIFF('[FACT]Documentos_detalhados'[data_importacao], '[FACT]Documentos_detalhados'[data_planejada], DAY) > 7
+			        ), "Emitido antecipado",
+			
+			        "Emitido no prazo"
+			    ),
+			    SWITCH(true,
+			        AND(
+			            ISBLANK('[FACT]Documentos_detalhados'[data_ultima_emissao]),
+			            ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), "Não planejado",
+			
+			        AND( 
+			            AND(
+			                ISBLANK('[FACT]Documentos_detalhados'[data_ultima_emissao]),
+			                NOT ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			            ),
+			            '[FACT]Documentos_detalhados'[data_planejada] < TODAY()
+			        ), "Não emitido e atrasado",
+			
+			        AND(
+			            ISBLANK('[FACT]Documentos_detalhados'[data_ultima_emissao]),
+			            NOT ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), "Não emitido",
+			
+			        AND(
+			            NOT ISBLANK('[FACT]Documentos_detalhados'[data_ultima_emissao]),
+			            ISBLANK('[FACT]Documentos_detalhados'[data_planejada])
+			        ), "Emitido não planejado",    
+			
+			        '[FACT]Documentos_detalhados'[data_ultima_emissao] > '[FACT]Documentos_detalhados'[data_planejada], "Emitido Atrasado",
+			
+			        AND(
+			            '[FACT]Documentos_detalhados'[data_ultima_emissao] <= '[FACT]Documentos_detalhados'[data_planejada],
+			            DATEDIFF('[FACT]Documentos_detalhados'[data_ultima_emissao], '[FACT]Documentos_detalhados'[data_planejada], DAY) > 7
+			        ), "Emitido antecipado",
+			
+			        "Emitido no prazo"
+			    ))
+			```
+		lineageTag: 24497882-0d82-46b7-85eb-4fa164ac600b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column LD
+		dataType: string
+		lineageTag: 2e0c4cd7-0165-4f30-843f-2491519c6b84
+		summarizeBy: none
+		sourceColumn: LD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition [FACT]Documentos_detalhados = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = PostgreSQL.Database("aws-0-us-west-2.pooler.supabase.com", "postgres"),
+				    db_engenharia_td_documentos_detalhados = Fonte{[Schema="db_engenharia",Item="td_documentos_detalhados"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(db_engenharia_td_documentos_detalhados,{{"data_planejada", type date}, {"data_importacao", type date}, {"data_ultima_emissao", type date}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Tipo Alterado", "Mesclado", each Text.Combine({[codigo], Text.From([obra], "pt-BR")}, "-"), type text),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Mesclada Inserida",{{"Mesclado", "id_codigo_obra"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each Text.Contains([diretorio], "05.2 - PROJETO DETALHADO")),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Linhas Filtradas", "diretorio", "diretorio - Copiar"),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Coluna Duplicada",{{"diretorio - Copiar", "LD"}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Colunas Renomeadas1", "LD", Splitter.SplitTextByDelimiter(" / ", QuoteStyle.Csv), {"LD.1", "LD.2", "LD.3", "LD.4", "LD.5"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador",{{"LD.1", type text}, {"LD.2", type text}, {"LD.3", type text}, {"LD.4", type text}, {"LD.5", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"LD.2", "LD.1", "LD.5", "LD.3"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Colunas Removidas",{{"LD.4", "LD"}})
+				in
+				    #"Colunas Renomeadas2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
